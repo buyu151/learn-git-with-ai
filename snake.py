@@ -32,6 +32,9 @@ while True:
         continue
     dx, dy = moves[key]
     head = (snake[0][0] + dx, snake[0][1] + dy)
+    if not (0 <= head[0] < W and 0 <= head[1] < H) or head in snake:
+        print("Game over! Score:", score)
+        break
     snake.insert(0, head)
     if head == food:
         score += 1
