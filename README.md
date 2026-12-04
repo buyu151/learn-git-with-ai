@@ -13,9 +13,9 @@ Run the game with `python snake.py` (or `python3 snake.py`). Type `w`, `a`, `s` 
 
 ## How this repository is organised
 
-Each step from the video is one commit, with a tag you can jump to:
+Each step from the video is one commit. A branch with the same name points at it, so you can jump straight to it:
 
-| Tag | Commit | What it adds |
+| Branch | Commit | What it adds |
 |---|---|---|
 | `step-1` | Draw the board and the snake | The board and a snake that doesn't move yet |
 | `step-2` | Move with w/a/s/d | Turn-based movement |
@@ -42,7 +42,7 @@ git commit -m "Draw the board and the snake"
 git clone https://github.com/buyu151/learn-git-with-ai.git
 cd learn-git-with-ai
 git log --oneline --all
-git switch --detach step-1
+git switch step-1
 python snake.py
 git switch main
 ```
@@ -122,7 +122,7 @@ Corré el juego con `python snake.py` (o `python3 snake.py`). Escribí `w`, `a`,
 
 ## Cómo está organizado
 
-Cada paso del video es un commit, con una etiqueta (tag) para saltar a él: `step-1` (el tablero y la víbora), `step-2` (moverse con w/a/s/d), `step-3` (comida, crecer y puntaje), `step-4` (game over contra las paredes o contra vos mismo). Después, `main` suma un `.gitignore` para que un archivo `.env` con secretos nunca se suba. La rama `wrap-walls` tiene el experimento del video: la víbora atraviesa las paredes en vez de morir.
+Cada paso del video es un commit, con una rama del mismo nombre para saltar directo a él: `step-1` (el tablero y la víbora), `step-2` (moverse con w/a/s/d), `step-3` (comida, crecer y puntaje), `step-4` (game over contra las paredes o contra vos mismo). Después, `main` suma un `.gitignore` para que un archivo `.env` con secretos nunca se suba. La rama `wrap-walls` tiene el experimento del video: la víbora atraviesa las paredes en vez de morir.
 
 ## Para seguirlo
 
@@ -132,7 +132,7 @@ Lo mejor es armarlo vos: hacé una carpeta vacía, copiá cada paso desde este r
 git clone https://github.com/buyu151/learn-git-with-ai.git
 cd learn-git-with-ai
 git log --oneline --all
-git switch --detach step-1
+git switch step-1
 python snake.py
 git switch main
 ```
