@@ -31,8 +31,8 @@ while True:
     if key not in moves:
         continue
     dx, dy = moves[key]
-    head = (snake[0][0] + dx, snake[0][1] + dy)
-    if not (0 <= head[0] < W and 0 <= head[1] < H) or head in snake:
+    head = ((snake[0][0] + dx) % W, (snake[0][1] + dy) % H)
+    if head in snake:
         print("Game over! Score:", score)
         break
     snake.insert(0, head)
