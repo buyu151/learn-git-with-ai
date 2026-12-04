@@ -1,6 +1,10 @@
+import random
+
 W, H = 12, 8                      # board size
 snake = [(5, 4), (4, 4), (3, 4)]  # head first
+food = (8, 2)
 moves = {"w": (0, -1), "s": (0, 1), "a": (-1, 0), "d": (1, 0)}
+score = 0
 
 def draw():
     print("#" * (W + 2))
@@ -11,10 +15,13 @@ def draw():
                 row += "@"
             elif (x, y) in snake:
                 row += "o"
+            elif (x, y) == food:
+                row += "*"
             else:
                 row += " "
         print("#" + row + "#")
     print("#" * (W + 2))
+    print("Score:", score)
 
 while True:
     draw()
@@ -26,4 +33,8 @@ while True:
     dx, dy = moves[key]
     head = (snake[0][0] + dx, snake[0][1] + dy)
     snake.insert(0, head)
-    snake.pop()
+    if head == food:
+        score += 1
+        food = random.choice([(x, y) for x in range(W) for y in range(H) if (x, y) not in snake])
+    else:
+        snake.pop()
